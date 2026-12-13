@@ -118,7 +118,7 @@ class Program
         return db + 1;
     }
 
-    // 1-es menüpont: név alapján választ a felhasználó
+    // 1. - A felhasználó választ
     static void EnValasztok(Pizza[] tomb, int db)
     {
         Nevek(tomb, db);
@@ -132,7 +132,7 @@ class Program
         Rendeles(tomb[index]);
     }
 
-    // 2-es menüpont: a gép sorsol egy pizzát
+    // 2 - Sorsolás
     static void Sorsolj(Pizza[] tomb, int db, Random veletlen)
     {
         int index = veletlen.Next(db);
