@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 
 class Pizza // A pizza class, leiras szerint
 {
@@ -15,9 +16,55 @@ class Program
         Console.InputEncoding = System.Text.Encoding.UTF8;
         Pizza[] tomb = new Pizza[10]; // 10 db ures pizza class
         int db = Mintak(tomb); // a tomb 3-at fog visszaadni a return miatt
-        db = Felvesz(tomb, db);
+        Random rnd = new Random();
+        int valasz;
+        do
+        {
+            Console.WriteLine("1. Név alapján keresés");
+            Console.WriteLine("2. Random név alapján keresés ");
+            Console.WriteLine("3. Új pizza felvétel");
+            Console.WriteLine("0. Kilépés");
 
-        Nevek(tomb, db);
+            valasz = SzamotKer("Válassz: " , 0, 3);
+
+            switch (valasz) 
+            {
+                case 0: Console.WriteLine("Viszlát!");
+                    break;
+                case 1:
+
+                    Nevek(tomb, db);
+                    Console.WriteLine("Melyik pizzát keresed: ");
+                    string nev = Console.ReadLine();
+                    int index = Keres(tomb, db, nev);
+                    while (index == -1)
+                    {
+                        Console.WriteLine("Nincs ilyen pizza, írj be másikat!");
+                        nev = Console.ReadLine();
+                        index = Keres(tomb, db, nev);
+                    }
+                    break;
+                case 2:
+                    int index2 = rnd.Next(db);
+                    Console.WriteLine("A sorsolt pizza: " + tomb[index2].Nev);
+                    Rendeles(tomb[index2]);
+                    break;
+                case 3: 
+                    db = Felvesz(tomb, db);
+                    break;
+                default: Console.WriteLine("Csak 0 , 1 , 2 vagy 3 válaasztható");
+                    break;
+            }
+
+        } while (valasz != 0);
+
+
+
+
+
+        Pizza teszt = new Pizza { Nev = "Tesztpizza", Ar = 3200, Szelet = 8 };
+        Console.WriteLine(RendelesAra(teszt, 1));
+        Console.WriteLine(RendelesAra(teszt, 20));
     }
 
 
@@ -98,11 +145,44 @@ class Program
 
     static int SzamotKer(string kerdes, int min, int max)
     {
-        return min;
+        bool joe = true ;
+        int intvalasz = 0;
+        while (joe)
+        {
+            Console.WriteLine(kerdes);
+            string valasz = Console.ReadLine();
+
+            if (int.TryParse(valasz, out intvalasz))
+            {
+                if (intvalasz >= min && intvalasz <= max)
+                {
+                    joe = false;
+                }
+                else 
+                {
+                    Console.WriteLine($"A számnak {min} és {max} között kell lenni.");
+                }
+            }
+            else 
+            {
+                Console.WriteLine("Ez nem megfelelő szam.");
+            }
+        }
+        return intvalasz ;
     }
 
     static int RendelesAra(Pizza valasztott, int ehesFo)
     {
-        return 0;
+        int osszesSzelet = ehesFo * 3;
+        int hanyPizza = (int)Math.Ceiling(osszesSzelet / (double)valasztott.Szelet);
+        return hanyPizza * valasztott.Ar;
+    }
+
+    static void Rendeles(Pizza pizza) 
+    {
+        int fő = SzamotKer("Hány vendég kér három szeletet? ", 1, 20);
+        int ar = RendelesAra(pizza, fő);
+        Console.WriteLine($"A rendelés ára: {ar} Ft.");
     }
 }
+
