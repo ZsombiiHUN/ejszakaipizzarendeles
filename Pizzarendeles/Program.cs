@@ -112,7 +112,7 @@ class Program
         Pizza uj = new Pizza();
         uj.Nev = nev;
         uj.Ar = SzamotKer("Mennyibe kerül egy egész pizza? (1-10000)", 1, 10000);
-        uj.Szelet = SzamotKer("Hány szelet van egy pizzán? (1-10000)", 1, 10000);
+        uj.Szelet = SzamotKer("Hány szelet van egy pizzán? (1-12)", 1, 12);
 
         tomb[db] = uj;
         return db + 1;
